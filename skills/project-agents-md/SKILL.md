@@ -1,52 +1,65 @@
 ---
 name: project-agents-md
-description: "Use when starting AI-assisted work in a repository, opening a new project, or switching to a repo that has no (or an incomplete) AGENTS.md. Inspect the real codebase, generate or complete a root AGENTS.md, then follow plan-first and change-after-confirm. Do not use for Q&A that does not change the repo. 在某个代码仓库里用 AI 改需求、新开项目，或切换到还没有（或说明书不完整的）项目时使用。"
+description: "Use when starting AI-assisted work in a repository, opening a new project, or switching to a repo that has no (or an incomplete) AGENTS.md. Inspect the real codebase, generate or complete a root AGENTS.md, then follow plan-first and change-after-confirm. Do not use for ordinary code changes once a valid AGENTS.md already exists, or for Q&A that does not change the repo."
 license: MIT
 ---
 
-# 项目说明书开工
+# Project brief kickoff
 
-为当前代码仓库准备一份根目录 `AGENTS.md`，再按共用开发节奏处理用户的需求。不要另起一套工作流。
+Prepare a root `AGENTS.md` for the current repository, then handle the user's request with the shared development loop. Do not invent a second workflow.
 
-## 说明书：先读，再决定是否重写
+## When to use this skill — and when not to
 
-- 根目录已有完整的 `AGENTS.md`（含下面必写章节）时，先读它，不要重写。
-- 若已有但缺章节、命令过时，或和真实代码不符，只补或改对应部分，保留仍然正确的内容。
-- 仓库里若已有 `CLAUDE.md`、`.github/copilot-instructions.md` 等，可作参考，但以根目录 `AGENTS.md` 为这份工作流的说明书，不要把内容复制成第二套流程。
+Use this skill when:
 
-## 生成或补全 AGENTS.md
+- The repository has no `AGENTS.md`, or the brief is incomplete, outdated, or inconsistent with the real code
+- The user is starting a new project, or switching to a repo that still needs a brief
+- The user explicitly asks to generate or refresh `AGENTS.md`
 
-只根据当前仓库的真实文件写，不要从其他项目复制内容，也不要编造未验证的启动方式、端口、环境变量值或部署现状。
+Once a complete, still-accurate `AGENTS.md` is in place at the repo root, do **not** invoke this skill again for ordinary code changes. On later edits, read and follow that file, including any agent conventions the user added. Come back to this skill only if the brief is missing or stale, or the user asks to update it.
 
-先读：README、启动脚本、依赖清单（如 `package.json`、`pyproject.toml`、`requirements.txt`）、测试命令、`.env.example`（只记变量名）、目录结构、现有 CI/部署脚本。本地启动和线上是否可用，没亲跑过就写「未在本次核验」，不要写成已经确认。
+## Read first, then decide whether to rewrite
 
-`AGENTS.md` 用项目主要工作语言撰写，放在仓库根目录。结构固定，内容按项目填写：
+- If a complete `AGENTS.md` already exists at the repo root (including the required sections below), read it and do not rewrite it.
+- If it exists but is missing sections, has outdated commands, or no longer matches the code, update only the parts that need it and keep what is still correct.
+- Preserve any user-written agent conventions and other custom corrections verbatim. Never overwrite or delete them.
+- If the repo already has `CLAUDE.md`, `.github/copilot-instructions.md`, or similar files, you may use them as references, but `AGENTS.md` at the repo root is the brief for this workflow. Do not copy their contents into a second, parallel process.
 
-1. **项目是做什么的**：一句话目标、技术栈及版本、主要运行方式。
-2. **怎么启动**：从仓库根目录可复制执行的命令（创建/激活环境、安装依赖、启动、跑测试）。命令靠前，用真实命令，不要空泛描述。
-3. **目录怎么走**：关键目录和职责，只列改需求时用得到的，不要把每个文件都列一遍。
-4. **不能动什么**：硬约束，例如不要提交密钥、不要改无关模块、不要绕过校验、部署时不要误伤同机其他站点。只写变量名，不要写入密钥、密码、hash、`.env` 里的值。
-5. **怎么验收**：改完后必须做的具体步骤（启动、关键页面或接口、测试命令、预期结果）。
-6. **常见问题**：启动失败、接口报错、环境变量名、日志在哪。只写这个项目会遇到的，没有的别编。
-7. **例外（可选）**：仅当这个项目有独特流程（例如特殊部署路径）时写一条，不要因此写成第二套工作流。
+## Generate or complete AGENTS.md
 
-开头可用一两句提醒：先澄清目标和边界，再出计划等确认，然后才改代码；验收通过后把新踩到的坑补回本文件。
+Write only from the current repository's real files. Do not copy content from another project, and do not invent unverified start commands, ports, environment variable values, or deploy status.
 
-写完后把 `AGENTS.md` 落到仓库根目录（按当前助手的仓库改动方式提交或提 PR），不要只停留在聊天里。
+Read first: the README, start scripts, dependency manifests (such as `package.json`, `pyproject.toml`, `requirements.txt`), test commands, `.env.example` (record variable names only), the directory layout, and existing CI or deploy scripts. If you have not actually run the app locally or checked the live site, write "not verified in this pass" instead of stating that it works.
 
-## 再处理需求
+Write `AGENTS.md` in the project's primary working language and place it at the repository root. Keep the structure fixed and fill in project-specific content:
 
-说明书就绪后再做用户提出的需求：
+1. **What this project is**: One-sentence purpose, stack and versions, and the main way it runs.
+2. **How to start**: Copy-pasteable commands from the repo root (create or activate the environment, install dependencies, start the app, run tests). Put commands first. Use real commands, not vague prose.
+3. **How the directories work**: Key directories and their roles. List only what you need when changing code; do not inventory every file.
+4. **What not to touch**: Hard constraints, such as never committing secrets, not changing unrelated modules, not bypassing checks, and not breaking other sites on a shared host when deploying. Record environment variable names only — never secret values, passwords, hashes, or contents of `.env`.
+5. **How to accept the work**: Concrete steps that must be done after a change (start the app, key pages or APIs, test commands, expected results).
+6. **Troubleshooting**: Startup failures, API errors, environment variable names, and where logs live. Include only problems this project actually has; do not invent entries.
+7. **Agent conventions**: A dedicated section the user can extend with rules the AI must follow in this project, such as coding style, commit conventions, files or directories not to touch, and review preferences. When creating a new brief, keep this section even if it is short, and note that the user may add rules here. When updating an existing brief, preserve all user-written conventions verbatim; never overwrite or drop them. Later code changes must follow those rules.
+8. **Exceptions (optional)**: Add one item only when this project has a truly unique process, such as a special deploy path. Do not turn that into a second workflow.
 
-1. 澄清目标和边界（改什么、不改什么、怎么算完成）。
-2. 写出改动计划，等用户确认。未确认前不要改业务代码。
-3. 按计划改代码。
-4. 按说明书里的验收步骤在本地（或仓库约定的方式）跑通。
-5. 把这次新发现的坑、命令或约束补回该项目的 `AGENTS.md`，不要另写一份工作流。
+At the top, you may add one or two sentences reminding the reader to clarify goals and boundaries, write a plan and wait for confirmation, then change code; after acceptance, record new pitfalls back into this file. Once the brief is in place and still valid, later everyday code changes should follow this file — this skill does not need to be invoked again.
 
-若用户还没有提出具体需求，生成或补全说明书后停下来，把说明书位置和接下来怎么用告诉用户，等待需求。
+After writing it, put `AGENTS.md` at the repository root (commit or open a pull request using the assistant's usual repo workflow). Do not leave it only in the chat.
 
-## 注意
+## Then handle the request
 
-- 永远不要把密钥、密码、token、密码 hash 写入 `AGENTS.md`。
-- 不要把共用节奏长篇复制进每个项目的说明书；说明书保持薄，只写这个项目特有的信息。
+After the brief is ready, work on the user's request:
+
+1. Clarify goals and boundaries (what to change, what not to change, and what counts as done).
+2. Write a change plan and wait for the user to confirm it. Do not change product code before confirmation.
+3. Follow the plan, and obey the hard constraints and agent conventions in `AGENTS.md`.
+4. Run the acceptance steps in the brief, locally or in the way the repo already specifies.
+5. Record newly found pitfalls, commands, or constraints back into this project's `AGENTS.md`. Do not write a second workflow, and do not alter conventions the user already wrote.
+
+If the user has not given a specific request yet, stop after generating or completing the brief, tell them where it is and how to use it, and wait.
+
+## Notes
+
+- Never write secrets, passwords, tokens, or password hashes into `AGENTS.md`.
+- Do not copy the shared loop into every project brief at length. Keep the brief thin and project-specific.
+- After the brief is in place, everyday code changes follow `AGENTS.md`. This skill is not a required step on every later edit.
